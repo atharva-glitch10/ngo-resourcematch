@@ -1,0 +1,22 @@
+{
+  "overview": "A Smart Resource Allocation System for NGOs that collects community data, identifies urgent needs, and intelligently matches volunteers to tasks based on skills, priority, and location — helping organizations deploy the right help to the right place.",
+  "features": [
+    "Internet Identity login for secure NGO staff access",
+    "Volunteer registry with skills, availability, and location",
+    "Community needs and task management with priority levels",
+    "Smart matching engine that auto-assigns volunteers to tasks",
+    "Analytics dashboard with demand vs supply charts and priority hotspots",
+    "Community survey forms for structured data collection"
+  ],
+  "category": "productivity",
+  "tags": [
+    "ngo",
+    "volunteer-management",
+    "resource-allocation",
+    "matching",
+    "dashboard",
+    "analytics",
+    "community"
+  ],
+  "last_updated": "2026-04-27T07:40:25.984Z"
+}

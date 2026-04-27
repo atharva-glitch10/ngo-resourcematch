@@ -1,0 +1,112 @@
+// Version: 1.0.0
+type Answer__721433669 = {answer : Text; questionId : QuestionId__77764146};
+type AssignmentId__162244222 = Nat;
+type AssignmentStatus__913320318 = {#active; #completed};
+type Assignment__1027646789 =
+  {
+    assignedAt : Timestamp__301639476;
+    estimatedCompletion : ?Int;
+    id : AssignmentId__162244222;
+    matchReason : Text;
+    matchScore : Nat;
+    needId : NeedId__681804787;
+    status : AssignmentStatus__913320318;
+    volunteerId : VolunteerId__38155007
+  };
+type CommunityNeed__581427030 =
+  {
+    createdAt : Timestamp__301639476;
+    deadline : ?Int;
+    description : Text;
+    id : NeedId__681804787;
+    location : Text;
+    priority : Priority__879795564;
+    requiredSkills : [Text];
+    status : NeedStatus__815639037;
+    title : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NeedId__681804787 = Nat;
+type NeedStatus__815639037 = {#assigned; #completed; #open};
+type Priority__879795564 = {#critical; #high; #low; #medium};
+type QuestionId__77764146 = Nat;
+type QuestionType__513740329 = {#multipleChoice; #rating; #text_};
+type ResponseId__537169765 = Nat;
+type SurveyId__681964302 = Nat;
+type SurveyQuestion__586962234 =
+  {
+    id : QuestionId__77764146;
+    options : ?[Text];
+    questionText : Text;
+    questionType : QuestionType__513740329
+  };
+type SurveyResponse__189683636 =
+  {
+    answers : [Answer__721433669];
+    id : ResponseId__537169765;
+    respondent : Text;
+    submittedAt : Timestamp__301639476;
+    surveyId : SurveyId__681964302
+  };
+type Survey__739764440 =
+  {
+    area : Text;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : SurveyId__681964302;
+    questions : [SurveyQuestion__586962234];
+    title : Text
+  };
+type Timestamp__301639476 = Int;
+type VolunteerId__38155007 = Nat;
+type VolunteerStatus__949151439 = {#active; #inactive};
+type Volunteer__746720538 =
+  {
+    availabilityHours : Nat;
+    contact : Text;
+    createdAt : Timestamp__301639476;
+    id : VolunteerId__38155007;
+    location : Text;
+    name : Text;
+    principal : Principal;
+    skills : [Text];
+    status : VolunteerStatus__949151439
+  };
+actor {
+  stable assignments :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Assignment__1027646789]];
+      var elementIndex : Nat__490723111
+    };
+  stable needs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CommunityNeed__581427030]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAssignmentId : Nat;
+  stable var nextNeedId : Nat;
+  stable var nextResponseId : Nat;
+  stable var nextSurveyId : Nat;
+  stable var nextVolunteerId : Nat;
+  stable responses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SurveyResponse__189683636]];
+      var elementIndex : Nat__490723111
+    };
+  stable surveys :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Survey__739764440]];
+      var elementIndex : Nat__490723111
+    };
+  stable volunteers :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Volunteer__746720538]];
+      var elementIndex : Nat__490723111
+    }
+};

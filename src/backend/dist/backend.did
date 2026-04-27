@@ -1,0 +1,159 @@
+type VolunteerStatus = 
+ variant {
+   active;
+   inactive;
+ };
+type VolunteerInput = 
+ record {
+   availabilityHours: nat;
+   contact: text;
+   location: text;
+   name: text;
+   skills: vec text;
+ };
+type VolunteerId = nat;
+type Volunteer = 
+ record {
+   availabilityHours: nat;
+   contact: text;
+   createdAt: Timestamp;
+   id: VolunteerId;
+   location: text;
+   name: text;
+   "principal": principal;
+   skills: vec text;
+   status: VolunteerStatus;
+ };
+type Timestamp = int;
+type SurveyResponseInput = 
+ record {
+   answers: vec Answer;
+   respondent: text;
+   surveyId: SurveyId;
+ };
+type SurveyResponse = 
+ record {
+   answers: vec Answer;
+   id: ResponseId;
+   respondent: text;
+   submittedAt: Timestamp;
+   surveyId: SurveyId;
+ };
+type SurveyQuestion = 
+ record {
+   id: QuestionId;
+   options: opt vec text;
+   questionText: text;
+   questionType: QuestionType;
+ };
+type SurveyInput = 
+ record {
+   area: text;
+   description: text;
+   questions: vec SurveyQuestion;
+   title: text;
+ };
+type SurveyId = nat;
+type Survey = 
+ record {
+   area: text;
+   createdAt: Timestamp;
+   description: text;
+   id: SurveyId;
+   questions: vec SurveyQuestion;
+   title: text;
+ };
+type ResponseId = nat;
+type QuestionType = 
+ variant {
+   multipleChoice;
+   rating;
+   "text";
+ };
+type QuestionId = nat;
+type Priority = 
+ variant {
+   critical;
+   high;
+   low;
+   medium;
+ };
+type NeedStatus = 
+ variant {
+   assigned;
+   completed;
+   open;
+ };
+type NeedId = nat;
+type DashboardStats = 
+ record {
+   activeVolunteers: nat;
+   assignedNeeds: nat;
+   assignmentsThisWeek: nat;
+   completedNeeds: nat;
+   openNeeds: nat;
+   totalAssignments: nat;
+   totalNeeds: nat;
+   totalVolunteers: nat;
+ };
+type CommunityNeedInput = 
+ record {
+   deadline: opt int;
+   description: text;
+   location: text;
+   priority: Priority;
+   requiredSkills: vec text;
+   title: text;
+ };
+type CommunityNeed = 
+ record {
+   createdAt: Timestamp;
+   deadline: opt int;
+   description: text;
+   id: NeedId;
+   location: text;
+   priority: Priority;
+   requiredSkills: vec text;
+   status: NeedStatus;
+   title: text;
+ };
+type AssignmentStatus = 
+ variant {
+   active;
+   completed;
+ };
+type AssignmentId = nat;
+type Assignment = 
+ record {
+   assignedAt: Timestamp;
+   estimatedCompletion: opt int;
+   id: AssignmentId;
+   matchReason: text;
+   matchScore: nat;
+   needId: NeedId;
+   status: AssignmentStatus;
+   volunteerId: VolunteerId;
+ };
+type Answer = 
+ record {
+   answer: text;
+   questionId: QuestionId;
+ };
+service : {
+  addCommunityNeed: (input: CommunityNeedInput) -> (CommunityNeed);
+  addVolunteer: (input: VolunteerInput) -> (Volunteer);
+  completeAssignment: (id: AssignmentId) -> (bool);
+  createSurvey: (input: SurveyInput) -> (Survey);
+  deleteCommunityNeed: (id: NeedId) -> (bool);
+  getAssignments: () -> (vec Assignment) query;
+  getCommunityNeeds: () -> (vec CommunityNeed) query;
+  getDashboardStats: () -> (DashboardStats) query;
+  getSurveyResponses: (surveyId: SurveyId) -> (vec SurveyResponse) query;
+  getSurveys: () -> (vec Survey) query;
+  getVolunteers: () -> (vec Volunteer) query;
+  runMatching: () -> (vec Assignment);
+  submitSurveyResponse: (input: SurveyResponseInput) -> (SurveyResponse);
+  updateCommunityNeed: (id: NeedId, input: CommunityNeedInput) -> (bool);
+  updateVolunteer: (id: VolunteerId, input: VolunteerInput) -> (bool);
+  updateVolunteerStatus: (id: VolunteerId, status: VolunteerStatus) -> (bool);
+}
